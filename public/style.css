@@ -1,0 +1,4 @@
+.pagination {
+    margin: 0;
+    justify-content: flex-end; /* Agar tombol pagination ada di kanan */
+}
