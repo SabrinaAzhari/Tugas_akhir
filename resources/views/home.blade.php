@@ -24,50 +24,46 @@
 @endsection
 
 @section('content')
-<h2 class="text-center fs-4">Total Data Pengunjung</h2>
+<div class="content mt-3">
+    <div class="animated fadeIn">
 
-    <div class="content mt-3">
-        <div class="animate fadeIn">
-            <div class="col-sm-6 col-lg-3">
-                <div class="card text-white bg-flat-color-1">
-                    <div class="card-body pb-0">
-                        <div class="dropdown float-right">
-                            <button class="btn bg-transparent theme-toggle text-light">
-                                <i class="fa fa-users fa-2x"></i>
-                            </button>
-                        </div>
-                        <h4 class="mb-0">
-                            <span class="count">Jumlah Pengunjung Tahun Sekarang</span>
-                        </h4>
-                        <p class="text-light">{{ $countPengunjungTahunIni  }}</p>
-                        
+        <div class="card shadow-sm">
+            
+            <!-- Body Card -->
+            <div class="card-body"
+            style="background-color:#cfeaf6;
+                    border-radius:10px;
+                    color:#0f3d4c;">
 
-                        <div class="chart-wrapper px-0" style="height:70px;">
-                            <canvas id="widgetChart1"></canvas>
-                        </div>
-                    </div>
-                </div>
+                <h3 class="text-center mt-3">Sistem Pendukung Keputusan Pemilihan Siswa Berprestasi SMA Negeri 1 Pariangan</h3>
+              
+                <h3 class="text-center mt-3"> Visi Dan Misi SMA Negeri 1 Pariangan</h3>
+
+                <h4 class="text-justify mt-3">Visi</h4>
+                <p class="text-justify mt-3" style="color:#1f4f5f;">
+                    Beriman, bertaqwa, berkarakter, berprestasi, berbudaya,
+                    dan berdaya saing global.
+                </p>
+
+                <h4 class="text-justify mt-4">Misi</h4>
+                <ol class="text-justify mt-3" style="list-style-position: inside;">
+                    <li>Menciptakan warga sekolah yang beriman dan bertaqwa kepada Tuhan Yang Maha Esa.</li>
+                    <li>Melaksanakan pembelajaran dan bimbingan secara efektif dan efisien dengan memanfaatkan IT dan lingkungan sekolah.</li>
+                    <li>Menciptakan prestasi akademik dan non-akademik yang kompetitif.</li>
+                    <li>Membudayakan literasi.</li>
+                    <li>Melaksanakan kewirausahaan.</li>
+                    <li>Mewujudkan lingkungan sekolah yang sehat, bersih, hijau, nyaman, dan asri.</li>
+                    <li>Membudayakan tradisi/adat istiadat yang berlaku di lingkungan setempat.</li>
+                    <li>Membudayakan perilaku hidup sehat dan peduli lingkungan berkelanjutan.</li>
+                    <li>Menghasilkan lulusan yang unggul dalam pengetahuan dan teknologi serta mampu bersaing di tingkat global.</li>
+                </ol>
+
             </div>
-
-            <div class="col-sm-6 col-lg-3">
-                <div class="card text-white bg-flat-color-2">
-                    <div class="card-body pb-0">
-                        <div class="dropdown float-right">
-                            <button class="btn bg-transparent theme-toggle text-light">
-                                <i class="fa fa-users fa-2x"></i>
-                            </button>
-                        </div>
-                        <h4 class="mb-0">
-                            <span class="count">Jumlah Pengunjung Bulan Sekarang</span>
-                        </h4>
-                        <p class="text-light"> {{ $countPengunjungBulanIni }}</p>
-
-                        <div class="chart-wrapper px-0" style="height:70px;">
-                            <canvas id="widgetChart2"></canvas>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
+
     </div>
+</div>
 @endsection
+
+

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>@yield('title') Buku Tamu</title>
+    <title>@yield('title') SPK Siswa</title>
     <meta name="description" content="Sufee Admin - HTML5 Admin Template">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="apple-touch-icon" href="apple-icon.png">
@@ -60,6 +60,7 @@
             border-radius: 5px;
             border: 1px solid #dee2e6;
         }
+        
     </style>
     {{-- <link rel="stylesheet" href="{{ asset('css/style.css') }}"> <!-- Link to your external CSS file --> --}}
 </head>
@@ -80,25 +81,100 @@
                     aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
                     <i class="fa fa-bars"></i>
                 </button>
-                <a class="navbar-brand" href="">KOMINFO</a>
+                <a class="navbar-brand" href="">SMAN 1 Pariangan</a>
                 <a class="navbar-brand hidden" href="">
             </div>
 
             <div id="main-menu" class="main-menu collapse navbar-collapse">
                 <ul class="nav navbar-nav">
+                    {{-- ADMIN --}}
+                    @if(auth()->user()->role == 'admin')
                     <li>
                         <a href="{{ url('home') }}"> <i class="menu-icon fa fa-dashboard"></i>Dashboard </a>
                     </li>
                     <li>
-                        <a href="{{ url('pengunjung') }}"> <i class="menu-icon fa fa-puzzle-piece"></i>Data Pengunjung
-                        </a>
+                        <a href="{{ url('dt_siswa') }}"> <i class="menu-icon fa fa-puzzle-piece"></i>Data Siswa </a>
                     </li>
                     <li>
-                        <a href="{{ url('cetak_form') }}"> <i class="menu-icon fa fa-print"></i>Cetak Pengunjung </a>
+                        <a href="{{ url('dt_guru') }}"> <i class="menu-icon fa fa-puzzle-piece"></i>Data Tim Penilai </a>
                     </li>
                     <li>
+                        <a href="{{ url('dt_kriteria') }}"> <i class="menu-icon fa fa-puzzle-piece"></i>Data Kriteria </a>
+                    </li>
+                    @endif
+
+                   {{-- TIM PENILAI 1 --}}
+                    @if(auth()->user()->role == 'tim_penilai_1')
+                    <li> 
+                        <a href="{{ url('home') }}"> <i class="menu-icon fa fa-dashboard"></i>Dashboard </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('penilaian_siswa/X') }}"> <i class="menu-icon fa fa-calculator"></i> Penilaian Kelas X</a>
+                    </li>
+                    @endif
+
+                    {{-- TIM PENILAI 2 --}}
+                    @if(auth()->user()->role == 'tim_penilai_2')
+                    <li> 
+                        <a href="{{ url('home') }}"> <i class="menu-icon fa fa-dashboard"></i>Dashboard </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('penilaian_siswa/XI') }}"> <i class="menu-icon fa fa-calculator"></i> Penilaian Kelas XI</a>
+                    </li>
+                    @endif
+
+                    {{-- TIM PENILAI 3 --}}
+                    @if(auth()->user()->role == 'tim_penilai_3')
+                    <li> 
+                        <a href="{{ url('home') }}"> <i class="menu-icon fa fa-dashboard"></i>Dashboard </a>
+                    </li>
+                    <li>
+                        <a href="{{ url('penilaian_siswa/XII') }}"> <i class="menu-icon fa fa-calculator"></i> Penilaian Kelas XII</a>
+                    </li>
+                    @endif
+
+
+
+                     {{-- KEPALA SEKOLAH --}}
+                    @if(auth()->user()->role == 'kepala_sekolah')
+                    <li>
+                        <a href="{{ url('home') }}"> <i class="menu-icon fa fa-dashboard"></i>Dashboard </a>
+                    </li>
+                    @endif
+
+
+                    {{-- SEMUA ROLE --}}
+                    
+                    <li class="menu-item-has-children dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="menu-icon fa fa-calculator"></i>
+                                <span class="text-white">Data Perhitungan</span>
+                            </a>
+
+                            <ul class="sub-menu children dropdown-menu">
+                                <li>
+                                    <a href="{{ url('d_hitung?kelas=X') }}"><i class="fa fa-angle-right"></i> Kelas X
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('d_hitung?kelas=XI') }}"><i class="fa fa-angle-right"></i> Kelas XI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ url('d_hitung?kelas=XII') }}"><i class="fa fa-angle-right"></i> Kelas XII
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                        <a href="{{ url('ha_seleksi') }}"> <i class="menu-icon fa fa-puzzle-piece"></i>Hasil Seleksi </a>
+                    </li>
+                        <li>
                         <a href="{{ url('logout') }}"> <i class="menu-icon fa fa-arrow-left"></i>Log Out </a>
                     </li>
+                    
+
+
                 </ul>
             </div><!-- /.navbar-collapse -->
         </nav>
